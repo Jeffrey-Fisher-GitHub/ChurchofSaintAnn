@@ -26,165 +26,273 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
-* { box-sizing: border-box; font-variant-numeric: lining-nums; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-body {
+@media (max-width: 44rem) { html { scroll-padding-top: 6rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Shared by the standalone pages and the two Articulation page containers. */
+:is(body, #saint-ann-home, #ann-registration) {
   margin: 0;
   background: #fff;
   color: var(--ink);
   font: 400 1.25rem/1.5 var(--sans);
   font-variant-numeric: lining-nums;
+
+  * { box-sizing: border-box; font-variant-numeric: lining-nums; }
+  h1, h2, h3, p, ul, dl, dd, table, figure { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  img, svg { display: block; max-width: 100%; height: auto; }
+  a[href^="tel"] { white-space: nowrap; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); line-height: 1.1; }
+  h3 { font-size: 1.5rem; line-height: 1.2; }
+  a { color: var(--cobalt); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; box-shadow: 0 0 0 3px var(--lapis); }
+  .wrap { max-width: 76rem; margin-inline: auto; padding-inline: var(--gutter); }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: #fff; padding: .5rem 1rem; }
+
+  /* Test notice */
+  .test {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--amber); color: #1d1400;
+    text-align: center; line-height: 1.3;
+    padding: .6rem var(--gutter);
+  }
+  .test strong { font-size: 1.35rem; }
+  .test span { margin-left: .5rem; }
+  .test a { color: inherit; }
+
+  /* Masthead */
+  .masthead .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .75rem 2rem; padding-block: .9rem;
+  }
+  .brand { display: flex; align-items: center; gap: .9rem; color: var(--ink); text-decoration: none; }
+  .brand img { width: 68px; height: 68px; border-radius: 50%; }
+  .brand b { display: block; font: 700 1.6rem/1.1 var(--serif); }
+  .brand small { font-size: 1.05rem; color: var(--quiet); }
+  .masthead ul { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
+  .masthead li a { display: block; padding: .5rem 0; color: var(--ink); text-decoration: none; }
+  .masthead li a:hover { text-decoration: underline; }
+  .masthead li a.give { background: var(--cobalt); color: #fff; padding: .5rem 1.25rem; border-radius: 3px; font-weight: 700; }
+
+  /* Forms uses a native disclosure so it works with a mouse, keyboard or touch. */
+  .forms-menu { position: relative; }
+  .forms-menu summary { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; list-style: none; cursor: pointer; }
+  .forms-menu summary::-webkit-details-marker { display: none; }
+  .forms-menu summary::after { content: ""; width: .38em; height: .38em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.1em) rotate(45deg); }
+  .forms-menu[open] summary::after { transform: translateY(.1em) rotate(225deg); }
+  .forms-menu summary:hover, .forms-menu[open] summary { color: var(--cobalt); text-decoration: underline; text-underline-offset: .18em; }
+  .masthead .forms-menu a {
+    position: absolute; z-index: 5; top: 100%; left: 50%;
+    transform: translateX(calc(-50% + var(--menu-shift, 0px)));
+    background: white; color: var(--lapis); font-weight: 700; padding: .7rem 1.25rem;
+    border-radius: 3px; border: 1px solid var(--line); border-top: 3px solid var(--amber);
+    box-shadow: 0 .4rem 1rem #15274d30;
+  }
+  .masthead .forms-menu a:hover, .masthead .forms-menu a:focus-visible { background: var(--marble); color: var(--cobalt); }
+
+  /* Hero */
+  .hero { background: var(--lapis); color: #fff; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: end; }
+  .hero-text { align-self: center; padding-block: 3rem; }
+  .hero h1 { font-size: clamp(2.6rem, 1.7rem + 3.4vw, 4.4rem); line-height: 1; letter-spacing: -.01em; }
+  .motto { margin-top: 1rem; font: 500 1.4rem/1.35 var(--serif); color: #d5deee; }
+  .weekend { margin-top: 2rem; border-top: 1px solid #52658f; }
+  .weekend h2 { font-size: 1.5rem; margin: 1.1rem 0 .4rem; }
+  .weekend dl { display: grid; grid-template-columns: 6.5rem 1fr; gap: .3rem 1rem; }
+  .weekend dt { font-weight: 700; }
+  .weekend dd span { white-space: nowrap; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
+  .button { background: var(--amber); color: #1d1400; font-weight: 700; text-decoration: none; padding: .65rem 1.4rem; border-radius: 3px; }
+  .button:hover { background: #ffd06a; }
+  .hero .plain { color: #fff; }
+  .triptych { width: 100%; height: auto; padding-top: 2rem; }
+
+  /* Holy day */
+  .holyday { background: var(--poinsettia); color: #fff; }
+  .holyday .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem clamp(2rem, 5vw, 4.5rem); padding-block: 1.6rem; align-items: center; }
+  .holyday h2 { font-size: 1.75rem; }
+  .holyday ul { display: flex; flex-wrap: wrap; gap: .5rem 3rem; }
+  .holyday li b { display: block; font: 700 1.5rem/1.2 var(--serif); }
+
+  section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .lede { margin-top: .75rem; max-width: 62ch; color: var(--quiet); }
+
+  /* Mass times */
+  .times { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 5vw, 4.5rem); margin-top: 2rem; }
+  table { width: 100%; border-collapse: collapse; }
+  td.t { font-variant-numeric: lining-nums tabular-nums; }
+  th, td { text-align: left; vertical-align: baseline; padding: .55rem 1rem .55rem 0; }
+  thead th { font-weight: 400; color: var(--quiet); border-bottom: 2px solid var(--ink); }
+  tbody { border-bottom: 1px solid var(--line); }
+  tbody th { font: 700 1.3rem/1.3 var(--serif); }
+  td.t { font-weight: 700; white-space: nowrap; }
+  .also > div + div { margin-top: 2rem; }
+  .also p { margin-top: .4rem; }
+
+  /* Events */
+  .tint { background: var(--marble); }
+  .events { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4.5rem); }
+  .events li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  .date { text-align: center; line-height: 1.1; color: var(--quiet); }
+  .date b { display: block; font: 700 3rem/1 var(--serif); color: var(--poinsettia); }
+  .events p { margin-top: .3rem; }
+  .more { margin-top: 1.5rem; }
+
+  /* Sacraments */
+  .sacraments { margin-top: 2rem; columns: 2; column-gap: clamp(2rem, 5vw, 4.5rem); }
+  .sacraments > div { break-inside: avoid; padding-bottom: 1.75rem; }
+  .sacraments p { margin-top: .25rem; }
+  .sacraments .es { margin-top: 0; }
+
+  /* Parish life */
+  .life { background: var(--lapis); color: #fff; }
+  .life .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .life a { color: #fff; }
+  .life .lede { color: #d5deee; }
+  .life ul { margin-top: 1.5rem; }
+  .life li { padding-block: .7rem; border-top: 1px solid #3d5080; }
+  .life li a { font: 700 1.35rem/1.3 var(--serif); }
+  .life li span { display: block; color: #d5deee; }
+
+  /* Visit */
+  .visit { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem clamp(2rem, 4vw, 3.5rem); margin-top: 2rem; }
+  .visit > div { border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .visit p { margin-top: .4rem; }
+  .history { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 2rem clamp(2rem, 4vw, 3.5rem); align-items: center; margin-top: 4rem; }
+  .history p { margin-top: .5rem; max-width: 62ch; }
+
+  footer { background: var(--marble); padding-block: 2.5rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; }
+  footer ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  footer li a { display: inline-block; padding-block: .25rem; }
+
+  @media (max-width: 60rem) {
+    .hero .wrap, .holyday .wrap, .times, .life .wrap { grid-template-columns: minmax(0, 1fr); }
+    .hero-text { padding-bottom: 0; }
+    .hero .triptych { max-width: 34rem; margin-inline: auto; }
+    .visit { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 44rem) {
+    & { font-size: 1.175rem; }
+    .test span { display: block; margin: 0; font-size: 1.05rem; }
+    .events { grid-template-columns: 1fr; }
+    .sacraments { columns: 1; }
+    .history { grid-template-columns: 1fr; }
+    .weekend dl { grid-template-columns: 5.5rem 1fr; }
+    /* Schedule reads as day headings with time / place / language lines */
+    thead { position: absolute; left: -999px; }
+    tbody tr { display: grid; grid-template-columns: 5.75rem 4.75rem 1fr; }
+    tbody th { grid-column: 1 / -1; padding-bottom: 0; }
+    tbody th:empty { display: none; }
+    td { padding-block: .3rem; }
+  }
+
+  /* Registration shares the parish masthead, notice, hero, buttons and footer. */
+  .registration {
+    color-scheme: light;
+    [hidden] { display: none !important; }
+    button, input, select, textarea { font: inherit; color: inherit; min-width: 0; }
+    button {
+      min-height: 2.75rem; padding: .5rem 1rem; border-radius: 3px;
+      line-height: 1.25; cursor: pointer; font-weight: 700; color: var(--cobalt);
+      background: white; border: 1px solid var(--line);
+    }
+    button:hover { background: var(--marble); }
+    button.go { background: var(--amber); color: #1d1400; border: none; padding: .75rem 1.5rem; }
+    button.go:hover { background: #ffd06a; }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 1.5rem; padding-block: clamp(1.75rem, 3.5vw, 3rem); }
+    .hero h1 { font-size: clamp(2.25rem, 1.45rem + 3vw, 3.75rem); }
+    .hero p { max-width: 66ch; margin-top: .7rem; line-height: 1.35; }
+    .hero .help { color: #d5deee; font-size: 1.125rem; }
+    .hero .audience { display: block; margin-bottom: .35rem; color: var(--amber); }
+    .lang { display: flex; align-self: start; }
+    .lang button { background: transparent; color: white; font-size: 1.125rem; }
+    .lang button:first-child { border-radius: 3px 0 0 3px; }
+    .lang button:last-child { border-radius: 0 3px 3px 0; }
+    .lang button:hover { text-decoration: underline; }
+    .lang button[aria-pressed=true] { background: white; color: var(--lapis); }
+    .lang button:focus-visible { z-index: 1; }
+    .staff .lang { display: none; }
+
+    /* Keep every step accessible, including the simulated office workflow. */
+    .rail { background: var(--marble); border-bottom: 1px solid var(--line); }
+    .rail ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-block: 0; }
+    .rail button {
+      width: 100%; height: 100%; padding: .9rem 1rem; text-align: left; border: 0; border-radius: 0;
+      font-size: 1.1rem; color: var(--ink); background: transparent;
+    }
+    .rail li + li { border-left: 1px solid var(--line); }
+    .rail small { display: block; margin-bottom: .18rem; font-size: 1rem; font-weight: 400; color: var(--quiet); }
+    .rail button:hover { background: white; color: var(--cobalt); }
+    .rail button[aria-current] { background: var(--cobalt); color: white; border-bottom: 4px solid var(--amber); padding-bottom: calc(.9rem - 4px); }
+    .rail button[aria-current] small { color: white; }
+    .rail button:focus-visible { position: relative; z-index: 1; }
+    .form-content { max-width: 60rem; padding-block: 2rem 4.5rem; }
+    .tools { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; margin-bottom: 1.4rem; }
+    .tools button { font-size: 1.125rem; padding: .35rem .9rem; border-color: var(--cobalt); }
+    .tools button[aria-pressed=true], .pick button[aria-pressed=true] { background: var(--cobalt); color: white; border-color: var(--cobalt); }
+    .tools p { flex-basis: 100%; color: var(--quiet); font-size: 1.05rem; }
+    .tools textarea { width: 100%; min-height: 10rem; padding: .75rem; font: 1rem/1.4 monospace; }
+    section { padding-block: 1.8rem; border-top: 1px solid var(--line); }
+    section:first-child { border: 0; padding-top: 0; }
+    section h2, .thanks h2 { margin-bottom: 1.25rem; font-size: clamp(1.8rem, 1.4rem + 1vw, 2.15rem); }
+    section h2, section h3 { color: var(--lapis); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1.6rem; }
+    .w { grid-column: 1/-1; min-width: 0; }
+    .w.half { grid-column: auto; }
+    .w.sub { border-top: 2px solid var(--amber); padding-top: 1rem; margin-top: .4rem; }
+    label, legend { display: block; font-weight: 700; margin-bottom: .35rem; line-height: 1.3; padding: 0; }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    input:not([type=radio],[type=checkbox]), select, textarea.a {
+      display: block; width: 100%; min-height: 3rem; padding: .55rem .8rem; line-height: 1.3;
+      border: 1px solid #8492a8; border-radius: 3px; background: white; color: var(--ink);
+    }
+    textarea.a { min-height: 7rem; resize: vertical; }
+    .ops { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+    .ops label, .ck label { display: flex; gap: .65rem; align-items: center; min-height: 2.75rem; margin: 0; font-weight: 400; cursor: pointer; }
+    input[type=radio], input[type=checkbox] { width: 1.3rem; height: 1.3rem; margin: 0; flex: none; accent-color: var(--cobalt); }
+    [aria-invalid=true] { border-color: var(--poinsettia) !important; box-shadow: 0 0 0 1px var(--poinsettia); }
+    .req, .err { color: var(--poinsettia); }
+    .err { margin-top: .3rem; font-size: 1.1rem; }
+    .mp { display: none; margin-top: .5rem; padding: .6rem .8rem; background: var(--marble); font-size: 1.05rem; }
+    .on .mp { display: block; }
+    .end button { min-height: 3.25rem; padding-inline: 2.3rem; }
+
+    /* Review, confirmation and parish office screens. */
+    .thanks { background: var(--lapis); color: white; padding: 1.5rem; margin-bottom: 1.75rem; }
+    .mail { border-left: 4px solid var(--cobalt); background: var(--marble); padding: 1rem 1.25rem; }
+    .mail p + p { margin-top: .75rem; }
+    dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 1rem; }
+    dt, dd { padding-block: .55rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    dt { color: var(--quiet); }
+    dd { font-weight: 700; white-space: pre-wrap; }
+    .pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    .pick button { min-height: 4.75rem; text-align: left; }
+    .tip { border-left: 4px solid var(--amber); background: var(--marble); padding: 1rem; }
+    .do { margin: 0; padding-left: 1.4rem; }
+    ul.do { list-style: disc; }
+    .do li { margin-bottom: .5rem; }
+    .nx { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+    @media (max-width: 52rem) {
+      .hero .wrap { display: flex; flex-direction: column; gap: 1rem; }
+      .lang { order: -1; }
+      .rail ol { grid-template-columns: 1fr; padding-block: .5rem; }
+      .rail li + li { border: 0; }
+      .rail button { display: flex; gap: .75rem; align-items: center; padding: .5rem .7rem; }
+      .rail small { flex: 0 0 5rem; margin: 0; }
+      .rail button[aria-current] { padding-bottom: .5rem; border: 0; border-left: 4px solid var(--amber); padding-left: calc(.7rem - 4px); }
+      .pick { grid-template-columns: 1fr; }
+      .pick button { min-height: 3.25rem; }
+    }
+    @media (max-width: 40rem) {
+      .w.half { grid-column: 1/-1; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .tools { gap: .6rem; }
+      .form-content { padding-block: 1.5rem 3rem; }
+    }
+  }
 }
-h1, h2, h3, p, ul, dl, dd, table, figure { margin: 0; padding: 0; }
-ul { list-style: none; }
-img, svg { display: block; max-width: 100%; height: auto; }
-a[href^="tel"] { white-space: nowrap; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
-h2 { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); line-height: 1.1; }
-h3 { font-size: 1.5rem; line-height: 1.2; }
-a { color: var(--cobalt); text-underline-offset: .18em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; box-shadow: 0 0 0 3px var(--lapis); }
-.wrap { max-width: 76rem; margin-inline: auto; padding-inline: var(--gutter); }
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 20; background: #fff; padding: .5rem 1rem; }
-
-/* Test notice */
-.test {
-  position: sticky; top: 0; z-index: 10;
-  background: var(--amber); color: #1d1400;
-  text-align: center; line-height: 1.3;
-  padding: .6rem var(--gutter);
-}
-.test strong { font-size: 1.35rem; }
-.test span { margin-left: .5rem; }
-.test a { color: inherit; }
-
-/* Masthead */
-.masthead .wrap {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: .75rem 2rem; padding-block: .9rem;
-}
-.brand { display: flex; align-items: center; gap: .9rem; color: var(--ink); text-decoration: none; }
-.brand img { width: 68px; height: 68px; border-radius: 50%; }
-.brand b { display: block; font: 700 1.6rem/1.1 var(--serif); }
-.brand small { font-size: 1.05rem; color: var(--quiet); }
-.masthead ul { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
-.masthead li a { display: block; padding: .5rem 0; color: var(--ink); text-decoration: none; }
-.masthead li a:hover { text-decoration: underline; }
-.masthead li a.give { background: var(--cobalt); color: #fff; padding: .5rem 1.25rem; border-radius: 3px; font-weight: 700; }
-
-/* Forms uses a native disclosure so it works with a mouse, keyboard or touch. */
-.forms-menu { position: relative; }
-.forms-menu summary { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; list-style: none; cursor: pointer; }
-.forms-menu summary::-webkit-details-marker { display: none; }
-.forms-menu summary::after { content: ""; width: .38em; height: .38em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.1em) rotate(45deg); }
-.forms-menu[open] summary::after { transform: translateY(.1em) rotate(225deg); }
-.forms-menu summary:hover, .forms-menu[open] summary { color: var(--cobalt); text-decoration: underline; text-underline-offset: .18em; }
-.masthead .forms-menu a {
-  position: absolute; z-index: 5; top: 100%; left: 50%;
-  transform: translateX(calc(-50% + var(--menu-shift, 0px)));
-  background: white; color: var(--lapis); font-weight: 700; padding: .7rem 1.25rem;
-  border-radius: 3px; border: 1px solid var(--line); border-top: 3px solid var(--amber);
-  box-shadow: 0 .4rem 1rem #15274d30;
-}
-.masthead .forms-menu a:hover, .masthead .forms-menu a:focus-visible { background: var(--marble); color: var(--cobalt); }
-
-/* Hero */
-.hero { background: var(--lapis); color: #fff; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: end; }
-.hero-text { align-self: center; padding-block: 3rem; }
-.hero h1 { font-size: clamp(2.6rem, 1.7rem + 3.4vw, 4.4rem); line-height: 1; letter-spacing: -.01em; }
-.motto { margin-top: 1rem; font: 500 1.4rem/1.35 var(--serif); color: #d5deee; }
-.weekend { margin-top: 2rem; border-top: 1px solid #52658f; }
-.weekend h2 { font-size: 1.5rem; margin: 1.1rem 0 .4rem; }
-.weekend dl { display: grid; grid-template-columns: 6.5rem 1fr; gap: .3rem 1rem; }
-.weekend dt { font-weight: 700; }
-.weekend dd span { white-space: nowrap; }
-.actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
-.button { background: var(--amber); color: #1d1400; font-weight: 700; text-decoration: none; padding: .65rem 1.4rem; border-radius: 3px; }
-.button:hover { background: #ffd06a; }
-.hero .plain { color: #fff; }
-.triptych { width: 100%; height: auto; padding-top: 2rem; }
-
-/* Holy day */
-.holyday { background: var(--poinsettia); color: #fff; }
-.holyday .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem clamp(2rem, 5vw, 4.5rem); padding-block: 1.6rem; align-items: center; }
-.holyday h2 { font-size: 1.75rem; }
-.holyday ul { display: flex; flex-wrap: wrap; gap: .5rem 3rem; }
-.holyday li b { display: block; font: 700 1.5rem/1.2 var(--serif); }
-
-section { padding-block: clamp(3rem, 7vw, 5.5rem); }
-.lede { margin-top: .75rem; max-width: 62ch; color: var(--quiet); }
-
-/* Mass times */
-.times { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 5vw, 4.5rem); margin-top: 2rem; }
-table { width: 100%; border-collapse: collapse; }
-td.t { font-variant-numeric: lining-nums tabular-nums; }
-th, td { text-align: left; vertical-align: baseline; padding: .55rem 1rem .55rem 0; }
-thead th { font-weight: 400; color: var(--quiet); border-bottom: 2px solid var(--ink); }
-tbody { border-bottom: 1px solid var(--line); }
-tbody th { font: 700 1.3rem/1.3 var(--serif); }
-td.t { font-weight: 700; white-space: nowrap; }
-.also > div + div { margin-top: 2rem; }
-.also p { margin-top: .4rem; }
-
-/* Events */
-.tint { background: var(--marble); }
-.events { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4.5rem); }
-.events li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
-.date { text-align: center; line-height: 1.1; color: var(--quiet); }
-.date b { display: block; font: 700 3rem/1 var(--serif); color: var(--poinsettia); }
-.events p { margin-top: .3rem; }
-.more { margin-top: 1.5rem; }
-
-/* Sacraments */
-.sacraments { margin-top: 2rem; columns: 2; column-gap: clamp(2rem, 5vw, 4.5rem); }
-.sacraments > div { break-inside: avoid; padding-bottom: 1.75rem; }
-.sacraments p { margin-top: .25rem; }
-.sacraments .es { margin-top: 0; }
-
-/* Parish life */
-.life { background: var(--lapis); color: #fff; }
-.life .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.life a { color: #fff; }
-.life .lede { color: #d5deee; }
-.life ul { margin-top: 1.5rem; }
-.life li { padding-block: .7rem; border-top: 1px solid #3d5080; }
-.life li a { font: 700 1.35rem/1.3 var(--serif); }
-.life li span { display: block; color: #d5deee; }
-
-/* Visit */
-.visit { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem clamp(2rem, 4vw, 3.5rem); margin-top: 2rem; }
-.visit > div { border-top: 2px solid var(--ink); padding-top: 1rem; }
-.visit p { margin-top: .4rem; }
-.history { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 2rem clamp(2rem, 4vw, 3.5rem); align-items: center; margin-top: 4rem; }
-.history p { margin-top: .5rem; max-width: 62ch; }
-
-footer { background: var(--marble); padding-block: 2.5rem; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; }
-footer ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-footer li a { display: inline-block; padding-block: .25rem; }
-
-@media (max-width: 60rem) {
-  .hero .wrap, .holyday .wrap, .times, .life .wrap { grid-template-columns: minmax(0, 1fr); }
-  .hero-text { padding-bottom: 0; }
-  .hero .triptych { max-width: 34rem; margin-inline: auto; }
-  .visit { grid-template-columns: 1fr; }
-}
-@media (max-width: 44rem) {
-  body { font-size: 1.175rem; }
-  .test span { display: block; margin: 0; font-size: 1.05rem; }
-  .events { grid-template-columns: 1fr; }
-  .sacraments { columns: 1; }
-  .history { grid-template-columns: 1fr; }
-  .weekend dl { grid-template-columns: 5.5rem 1fr; }
-  html { scroll-padding-top: 6rem; }
-  /* Schedule reads as day headings with time / place / language lines */
-  thead { position: absolute; left: -999px; }
-  tbody tr { display: grid; grid-template-columns: 5.75rem 4.75rem 1fr; }
-  tbody th { grid-column: 1 / -1; padding-bottom: 0; }
-  tbody th:empty { display: none; }
-  td { padding-block: .3rem; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
